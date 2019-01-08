@@ -1,0 +1,15 @@
+***
+For a unix run without iv:
+***
+The 'main' of nrn is located at "ivoc/nrnmain.cpp#L23-L54":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/ivoc/nrnmain.cpp#L23-L54
+* MPI is initialized (arg: '-mpi')
+* Calls 'ivocmain' at the exit.
+
+ivocmain is located at "ivoc/ivocmain.cpp#L348-L772":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/ivoc/ivocmain.cpp#L348-L772
+* Inspects nrn arguments. (-help, ...)
+* Is nrn using the GUI (IV) ?
+* Set env variables
+* What is the os ? 
+* Is using python ?
+* Call 'hoc_main1_init'
+* Call 'hoc_main1'
