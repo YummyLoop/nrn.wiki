@@ -91,4 +91,16 @@ for (i=i1; i < i2; ++i) {
 }
 </code></pre>
 * update time step (nth->_t += .5 * nth->_dt;)
-* call nonvint(nth) -> integrates all states except voltages ?
+* call nonvint(nth) -> integrates all states except voltages ? (needs further analysis)
+
+
+***
+
+cvode:
+
+***
+
+cvode_fadvance(tstop = 0) at ../nrncvode/cvodestb.cpp:101 -> tstop = -1 means single step
+* NetCvode::solve(this = 0x6d5ba0, tout = -1) at ../nrncvode/netcvode.cpp:2043 -> to read the comments (needs further analysis)
+* update step
+* return to fadvance and repeat 
