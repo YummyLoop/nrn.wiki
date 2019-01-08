@@ -67,3 +67,28 @@ Until it reaches:
 	hoc_retpushx(1.);
 }</code></pre>
 
+
+***
+
+For backward euler:
+
+***
+At nrn_solve located at "nrnoc/solve.c#L309-L362":https://github.com/YummyLoop/nrn/blob/ce6352f9e800fc2845c8a5b50ccd68413b2d5804/src/nrnoc/solve.c#L309-L362
+
+bq. 
+nrn_solve() solves the matrix equations represented in "section"
+rhs is replaced by the solution (delta v's).
+d is destroyed.
+ 
+* triangularization of the matrix equations (triang())
+* back substitution to finish solving the matrix equations (bksub)
+
+after nrn_solve then:
+* update values (update() at fadvance.c:565)
+<pre><code>
+for (i=i1; i < i2; ++i) {
+  NODEV(_nt->_v_node[i]) += NODERHS(_nt->_v_node[i]);
+}
+</code></pre>
+* update time step (nth->_t += .5 * nth->_dt;)
+* call nonvint(nth) -> integrates all states except voltages ?
