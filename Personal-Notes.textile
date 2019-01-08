@@ -42,5 +42,28 @@ And goes through:
 Until it reaches: 
 * fadvance() at "nrnoc/fadvance.c#L171-L194":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/nrnoc/fadvance.c#L171-L194
 
-
+<pre><code>void fadvance(void)
+{
+	tstopunset;
+#if CVODE
+	if (cvode_active_) {
+		cvode_fadvance(-1.);
+		tstopunset;
+		hoc_retpushx(1.);
+		return;
+	}
+#endif
+	if (tree_changed) {
+		setup_topology();
+	}
+	if (v_structure_change) {
+		v_setup_vectors();
+	}
+	if (diam_changed) {
+		recalc_diam();
+	}
+	nrn_fixed_step();
+	tstopunset;
+	hoc_retpushx(1.);
+}</code></pre>
 
