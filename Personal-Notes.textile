@@ -1,6 +1,8 @@
 ***
 For a unix run without iv:
+
 ***
+
 The 'main' of nrn is located at "ivoc/nrnmain.cpp#L23-L54":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/ivoc/nrnmain.cpp#L23-L54
 * MPI is initialized (arg: '-mpi')
 * Calls 'ivocmain' at the exit.
@@ -11,5 +13,34 @@ ivocmain is located at "ivoc/ivocmain.cpp#L348-L772":https://github.com/YummyLoo
 * Set env variables
 * What is the os ? 
 * Is using python ?
-* Call 'hoc_main1_init'
+* Call 'hoc_main1_init' (initialize oc +?)
 * Call 'hoc_main1'
+
+hoc_main1 is located at "oc/hoc.c#L887-L972":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/oc/hoc.c#L887-L972
+* runs: 
+<pre><code> while (moreinput()) hoc_run1(); </code></pre> which reads and interprets files.
+while inside '"moreinput()":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/oc/hoc.c#L1130-L1269()' if it is a python file then calls: nrnpy_pyrun at "nrnpython/nrnpython.cpp#L63-L116":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/nrnpython/nrnpython.cpp#L63-L116
+
+Then it goes through:
+* PyRun_SimpleFileExFlags() 
+* PyRun_FileExFlags() 
+* run_mod() 
+* PyEval_EvalCode() 
+* PyEval_EvalCodeEx() 
+* PyEval_EvalFrameEx() 
+* PyObject_Call()
+
+Until it reaches: 
+* hocobj_call(...) at "nrnpython/nrnpy_hoc.cpp#L670-L738":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/nrnpython/nrnpy_hoc.cpp#L670-L738
+
+And goes through:
+* OcJump::fpycall at ../ivoc/ocjump.cpp:151
+* OcJumpImpl::fpycall at ../ivoc/ocjump.cpp:218
+* fcall at nrnpy_hoc.cpp:655
+* hoc_call() at ../oc/code.c:1286
+
+Until it reaches: 
+* fadvance() at "nrnoc/fadvance.c#L171-L194":https://github.com/YummyLoop/nrn/blob/35b992737324e76dee3577630bfb0858f4106384/src/nrnoc/fadvance.c#L171-L194
+
+
+
